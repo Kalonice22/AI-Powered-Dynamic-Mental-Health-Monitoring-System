@@ -1,0 +1,450 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>MindCare | AI Mental Health Monitoring</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f4f7fb;
+    color: #263449;
+}
+
+header {
+    background: linear-gradient(120deg, #263c78, #5275b9);
+    color: white;
+    padding: 25px 8%;
+}
+
+header h1 {
+    font-size: 28px;
+    margin-bottom: 7px;
+}
+
+header p {
+    font-size: 14px;
+    opacity: .9;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 35px auto;
+    padding: 0 20px;
+}
+
+.welcome {
+    margin-bottom: 25px;
+}
+
+.welcome h2 {
+    color: #263c78;
+    margin-bottom: 8px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 13px;
+    box-shadow: 0 4px 15px rgba(0,0,0,.05);
+}
+
+.card h3 {
+    color: #344c83;
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin: 17px 0 9px;
+    font-size: 14px;
+}
+
+select, textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d4dce9;
+    border-radius: 7px;
+    background: white;
+}
+
+input[type="range"] {
+    width: 100%;
+    accent-color: #5275b9;
+}
+
+.value {
+    color: #5275b9;
+    font-weight: bold;
+}
+
+button {
+    background: #4669ad;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 7px;
+    cursor: pointer;
+    margin-top: 20px;
+}
+
+button:hover {
+    background: #263c78;
+}
+
+.metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.metric {
+    background: white;
+    padding: 20px;
+    text-align: center;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0,0,0,.04);
+}
+
+.metric h2 {
+    color: #4669ad;
+    margin-bottom: 8px;
+}
+
+.metric p {
+    font-size: 13px;
+    color: #718096;
+}
+
+.result {
+    background: #edf4ff;
+    padding: 18px;
+    border-radius: 9px;
+    margin-top: 15px;
+    line-height: 1.7;
+    display: none;
+}
+
+.chart {
+    display: flex;
+    align-items: end;
+    justify-content: space-around;
+    height: 180px;
+    border-bottom: 2px solid #dce4f0;
+    margin-top: 25px;
+    padding: 10px;
+    gap: 12px;
+}
+
+.bar-group {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: end;
+    align-items: center;
+    flex: 1;
+    gap: 8px;
+}
+
+.bar {
+    width: 65%;
+    max-width: 45px;
+    background: #6d91d1;
+    border-radius: 6px 6px 0 0;
+    min-height: 3px;
+}
+
+.bar-group span {
+    font-size: 11px;
+    color: #64748b;
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    color: #718096;
+    font-size: 13px;
+}
+
+@media(max-width: 700px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .metrics {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🧠 MindCare</h1>
+    <p>AI-Powered Dynamic Mental Health Monitoring System</p>
+</header>
+
+<div class="container">
+
+    <div class="welcome">
+        <h2>Welcome to MindCare</h2>
+        <p>Track your daily well-being through simple check-ins.</p>
+    </div>
+
+    <div class="metrics">
+
+        <div class="metric">
+            <h2 id="total">0</h2>
+            <p>Total Check-ins</p>
+        </div>
+
+        <div class="metric">
+            <h2 id="avgMood">--</h2>
+            <p>Average Mood Score</p>
+        </div>
+
+        <div class="metric">
+            <h2 id="avgEnergy">--</h2>
+            <p>Average Energy Level</p>
+        </div>
+
+    </div>
+
+    <div class="grid">
+
+        <!-- Daily Check-in -->
+
+        <div class="card">
+
+            <h3>Daily Well-being Check-in</h3>
+
+            <label>How are you feeling today?</label>
+
+            <select id="mood">
+                <option value="5">Very good</option>
+                <option value="4">Good</option>
+                <option value="3">Okay</option>
+                <option value="2">Not very good</option>
+                <option value="1">Difficult day</option>
+            </select>
+
+            <label>
+                Stress Level:
+                <span class="value" id="stressValue">3</span>/10
+            </label>
+
+            <input type="range" id="stress"
+            min="1" max="10" value="3"
+            oninput="updateValue('stress')">
+
+            <label>
+                Energy Level:
+                <span class="value" id="energyValue">5</span>/10
+            </label>
+
+            <input type="range" id="energy"
+            min="1" max="10" value="5"
+            oninput="updateValue('energy')">
+
+            <button onclick="submitCheckin()">
+                Submit Check-in
+            </button>
+
+            <div class="result" id="feedback"></div>
+
+        </div>
+
+        <!-- Monitoring Dashboard -->
+
+        <div class="card">
+
+            <h3>Well-being Dashboard</h3>
+
+            <p>Recent mood check-in scores</p>
+
+            <div class="chart" id="chart">
+
+                <p style="color:#94a3b8;">
+                    No check-in data available yet.
+                </p>
+
+            </div>
+
+            <div class="result" id="summary"
+            style="display:block;">
+                Complete a check-in to view your monitoring summary.
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="card" style="margin-top:22px;">
+
+        <h3>Wellness Suggestions</h3>
+
+        <p>
+            Small daily habits can support general well-being.
+        </p>
+
+        <ul style="padding:20px;line-height:2;">
+            <li>Maintain a regular sleep schedule.</li>
+            <li>Take short breaks during study or work.</li>
+            <li>Stay connected with supportive people.</li>
+            <li>Make time for enjoyable activities.</li>
+            <li>Consider speaking with a trusted adult or qualified professional when you need support.</li>
+        </ul>
+
+    </div>
+
+</div>
+
+<footer>
+    © 2026 MindCare | Biomedical Engineering Project
+    <br><br>
+    Academic prototype. Not intended for diagnosis or clinical decisions.
+    Check-in data is held temporarily in browser memory.
+</footer>
+
+<script>
+
+// Temporary in-memory check-in data.
+// Nothing is uploaded or permanently saved.
+
+let records = [];
+
+function updateValue(type) {
+
+    const value = document.getElementById(type).value;
+
+    document.getElementById(type + "Value")
+    .textContent = value;
+
+}
+
+function submitCheckin() {
+
+    const mood = Number(
+        document.getElementById("mood").value
+    );
+
+    const stress = Number(
+        document.getElementById("stress").value
+    );
+
+    const energy = Number(
+        document.getElementById("energy").value
+    );
+
+    const record = {
+        mood,
+        stress,
+        energy
+    };
+
+    records.push(record);
+
+    updateDashboard();
+
+    const feedback = document.getElementById("feedback");
+
+    feedback.style.display = "block";
+
+    let message = "";
+
+    if (mood >= 4) {
+        message = "Your check-in indicates a positive mood today. Keep maintaining habits that support your well-being.";
+    } else if (mood === 3) {
+        message = "You reported an okay day. Consider taking a short break and doing something you enjoy.";
+    } else {
+        message = "You reported that today feels difficult. Consider reaching out to someone you trust for support.";
+    }
+
+    feedback.textContent = message;
+
+}
+
+function updateDashboard() {
+
+    const total = records.length;
+
+    const moodAverage = records.reduce(
+        (sum, r) => sum + r.mood, 0
+    ) / total;
+
+    const energyAverage = records.reduce(
+        (sum, r) => sum + r.energy, 0
+    ) / total;
+
+    document.getElementById("total").textContent = total;
+
+    document.getElementById("avgMood").textContent =
+        moodAverage.toFixed(1) + "/5";
+
+    document.getElementById("avgEnergy").textContent =
+        energyAverage.toFixed(1) + "/10";
+
+    updateChart();
+
+    document.getElementById("summary").textContent =
+        "You have completed " + total +
+        " check-in(s). Your average mood score is " +
+        moodAverage.toFixed(1) +
+        " out of 5. These are self-reported values, not a clinical assessment.";
+
+}
+
+function updateChart() {
+
+    const chart = document.getElementById("chart");
+
+    chart.innerHTML = "";
+
+    const recent = records.slice(-7);
+
+    recent.forEach((record, index) => {
+
+        const group = document.createElement("div");
+        group.className = "bar-group";
+
+        const bar = document.createElement("div");
+        bar.className = "bar";
+
+        bar.style.height = (record.mood * 20) + "%";
+
+        const label = document.createElement("span");
+
+        label.textContent = "Day " +
+            (records.length - recent.length + index + 1);
+
+        group.appendChild(bar);
+        group.appendChild(label);
+
+        chart.appendChild(group);
+
+    });
+
+}
+
+</script>
+
+</body>
+</html>
